@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wicca Runes — Jouw runische gids</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ᚠ</text></svg>">
+  <meta name="theme-color" content="#0d0a1a">
+  <meta name="description" content="Ontdek je runische energie. Dagelijkse rune, persoonlijke leefrune en runelegging — gratis.">
+  <meta property="og:title" content="Wicca Runes — Jouw runische gids">
+  <meta property="og:description" content="Ontdek je dagelijkse rune, leefrune en doe een runelegging.">
+  <meta property="og:image" content="https://jouwdomein.nl/wicca_runes_logo.png">
+  <meta property="og:type" content="website">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <canvas id="stars"></canvas>
+
+  <div class="app">
+
+    <!-- HOME -->
+    <div id="panelHome" class="panel active">
+      <header class="app-header">
+        <p class="header-date" id="headerDate"></p>
+        <h1>Wicca Runes</h1>
+        <p class="header-sub">Ontdek de energie van de runen</p>
+      </header>
+      <div id="homeDailyCard"></div>
+      <footer class="app-footer"><a href="https://dewiccadoos.nl" target="_blank">✦ dewiccadoos.nl ✦</a></footer>
+    </div>
+
+    <!-- RUNEN GRID -->
+    <div id="panelGrid" class="panel">
+      <header class="app-header">
+        <p class="header-sub">Alle 24 runen</p>
+        <h1>De Runen</h1>
+      </header>
+      <div class="rune-grid" id="runeGrid"></div>
+    </div>
+
+    <!-- LEGGING -->
+    <div id="panelSpread" class="panel">
+      <header class="app-header">
+        <p class="header-sub">Ontdek je pad</p>
+        <h1>Legging</h1>
+      </header>
+      <div class="spread-panel">
+        <p class="spread-intro">
+          Stel je vraag in stilte.<br>
+          Kies dan drie runen.<br>
+          <span style="font-size:0.75rem; opacity:0.5;">Tik op een kaart om hem te onthullen.</span>
+        </p>
+        <div class="spread-cards" id="spreadCards">
+          <div class="spread-card" data-pos="0">
+            <div class="spread-card-inner">
+              <div class="spread-card-back">ᚠ</div>
+              <div class="spread-card-front"></div>
+            </div>
+            <span class="spread-pos-label">Verleden</span>
+          </div>
+          <div class="spread-card" data-pos="1">
+            <div class="spread-card-inner">
+              <div class="spread-card-back">ᚠ</div>
+              <div class="spread-card-front"></div>
+            </div>
+            <span class="spread-pos-label">Heden</span>
+          </div>
+          <div class="spread-card" data-pos="2">
+            <div class="spread-card-inner">
+              <div class="spread-card-back">ᚠ</div>
+              <div class="spread-card-front"></div>
+            </div>
+            <span class="spread-pos-label">Toekomst</span>
+          </div>
+        </div>
+        <div class="spread-result" id="spreadResult" style="display:none"></div>
+        <button class="spread-reset" id="spreadReset" style="display:none">↺ Nieuwe legging</button>
+      </div>
+    </div>
+
+    <!-- ENERGIE -->
+    <div id="panelEnergy" class="panel">
+      <header class="app-header">
+        <p class="header-sub">Jouw energieveld</p>
+        <h1>Energie</h1>
+      </header>
+      <div class="energy-grid" id="energyGrid"></div>
+    </div>
+
+    <!-- GEBOREN -->
+    <div id="panelBirth" class="panel">
+      <header class="app-header">
+        <p class="header-sub">Jouw persoonlijke rune</p>
+        <h1>Leefrune</h1>
+      </header>
+      <div class="birth-panel">
+
+        <p class="birth-intro">
+          Elke geboorte draagt een runische energie — een oerkracht die meegegeven wordt op het moment dat je de wereld betreedt.
+          Je leefrune is geen lot, maar een kompas. Ze laat zien waar jouw diepste kracht ligt en welke energie jou door het leven begeleidt.
+        </p>
+
+        <div class="birth-how">
+          <p class="birth-how-title">✦ Hoe werkt het? ✦</p>
+          <p class="birth-how-text">
+            Alle cijfers van je geboortedatum worden bij elkaar opgeteld en teruggebracht naar een getal tussen 1 en 24 —
+            het aantal runen in het Oudere Futhark. Het getal dat overblijft wijst jouw rune aan.
+          </p>
+        </div>
+
+        <input type="date" id="birthDate" />
+        <button id="calcBtn">✦ Bereken mijn rune</button>
+
+        <div class="birth-result" id="birthResult" style="display:none">
+          <div class="rune-glow" id="birthGlyph"></div>
+          <div class="rune-label" id="birthLabel"></div>
+          <p class="birth-calc" id="birthCalc"></p>
+          <h2 id="birthName"></h2>
+          <p class="meaning" id="birthMeaning"></p>
+          <div class="birth-divider"></div>
+          <p class="message" id="birthMessage"></p>
+          <p class="birth-reflection">
+            Jouw leefrune is een spiegel. Ze vraagt je niet om anders te zijn — ze herinnert je aan wie je al bent.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div id="detail" class="panel" style="display:none">
+      <div class="detail-inner">
+        <div class="rune-glow" id="runeGlyph"></div>
+        <div class="rune-label" id="runeLabel"></div>
+        <h2 id="runeName"></h2>
+        <p class="meaning" id="runeMeaning"></p>
+        <p class="message" id="runeMessage"></p>
+        <button id="backBtn" class="btn-ghost">← Terug</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="tabHome">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" id="tabGrid">
+      <span class="nav-icon">ᚠ</span>
+      <span>Runen</span>
+    </button>
+    <button class="nav-btn" id="tabSpread">
+      <span class="nav-icon">🔮</span>
+      <span>Legging</span>
+    </button>
+    <button class="nav-btn" id="tabEnergy">
+      <span class="nav-icon">⚡</span>
+      <span>Energie</span>
+    </button>
+    <button class="nav-btn" id="tabBirth">
+      <span class="nav-icon">🌙</span>
+      <span>Geboren</span>
+    </button>
+  </nav>
+
+  <script src="runes.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    function initStars() {
+      stars = Array.from({length: 120}, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.2 + 0.2,
+        o: Math.random(),
+        speed: Math.random() * 0.005 + 0.002
+      }));
+    }
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.o += s.speed;
+        if (s.o > 1 || s.o < 0) s.speed *= -1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(220, 180, 255, ${s.o})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+    window.addEventListener('resize', () => { resize(); initStars(); });
+    resize(); initStars(); drawStars();
+  </script>
+
+</body>
+</html>
